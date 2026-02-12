@@ -1,0 +1,444 @@
+:root {
+    --bg-color: #f0f0f0;
+    --tab-bar-bg: #e0e0e0;
+    --tab-inactive-bg: #d0d0d0;
+    --tab-active-bg: #ffffff;
+    --border-color: #cccccc;
+    --accent-color: #0366d6;
+    --text-color: #333;
+    --editor-bg: #fafafa;
+    --preview-bg: #ffffff;
+    --editor-bg: #fafafa;
+    --preview-bg: #ffffff;
+    --code-bg: #ffffff;
+    --scrollbar-bg: #f0f0f0;
+    --scrollbar-thumb: #c1c1c1;
+    --scrollbar-thumb-hover: #a8a8a8;
+    --copy-btn-bg: rgba(0, 0, 0, 0.1);
+    --copy-btn-color: #333;
+    --copy-btn-border: rgba(0, 0, 0, 0.2);
+    --copy-btn-hover-bg: rgba(0, 0, 0, 0.2);
+}
+
+body.dark-theme {
+    --bg-color: #222222;
+    --tab-bar-bg: #333333;
+    --tab-inactive-bg: #444444;
+    --tab-active-bg: #1E1E1E;
+    --border-color: #555555;
+    --accent-color: #4da6ff;
+    --text-color: #eeeeee;
+    --editor-bg: #1E1E1E;
+    --preview-bg: #1E1E1E;
+    --code-bg: #000000;
+    --scrollbar-bg: #2e2e2e;
+    --scrollbar-thumb: #555;
+    --scrollbar-thumb-hover: #777;
+    --copy-btn-bg: rgba(255, 255, 255, 0.1);
+    --copy-btn-color: #fff;
+    --copy-btn-border: rgba(255, 255, 255, 0.2);
+    --copy-btn-hover-bg: rgba(255, 255, 255, 0.2);
+}
+
+body.dark-theme {
+    --bg-color: #222222;
+    --tab-bar-bg: #333333;
+    --tab-inactive-bg: #444444;
+    --tab-active-bg: #1E1E1E;
+    --border-color: #555555;
+    --accent-color: #4da6ff;
+    --text-color: #eeeeee;
+    --editor-bg: #1E1E1E;
+    --preview-bg: #1E1E1E;
+    --code-bg: #000000;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--bg-color);
+}
+
+/* Tab Bar */
+#title-bar {
+    display: flex;
+    background-color: var(--tab-bar-bg);
+    height: 40px;
+    align-items: flex-end;
+    padding-left: 10px;
+    border-bottom: 1px solid var(--border-color);
+    user-select: none;
+}
+
+#tab-bar {
+    display: flex;
+    overflow-x: auto;
+    max-width: calc(100% - 40px);
+}
+
+#tab-bar::-webkit-scrollbar {
+    height: 0px;
+}
+
+.tab {
+    padding: 8px 16px;
+    background-color: var(--tab-inactive-bg);
+    border: 1px solid var(--border-color);
+    border-bottom: none;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    min-width: 100px;
+    max-width: 200px;
+    position: relative;
+    color: #666;
+    user-select: none;
+}
+
+.tab.dragging {
+    opacity: 0.5;
+    background-color: var(--tab-active-bg);
+}
+
+.tab:hover {
+    background-color: #dfdfdf;
+}
+
+.tab.active {
+    background-color: var(--tab-active-bg);
+    font-weight: 500;
+    color: var(--text-color);
+    z-index: 10;
+    margin-bottom: -1px;
+    /* Overlap border */
+    padding-bottom: 9px;
+}
+
+.tab .title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-right: 8px;
+    flex-grow: 1;
+}
+
+.tab .close-btn {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    margin-left: 8px;
+    transition: all 0.2s;
+    /* SVG will handle centering */
+}
+
+.tab .close-btn:hover {
+    background-color: #ff4d4d;
+    color: white;
+    opacity: 1;
+}
+
+#add-tab-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    /* Center vertically in the title bar */
+    margin-right: auto;
+}
+
+#theme-toggle-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    margin-left: auto;
+    margin-right: 10px;
+}
+
+body.dark-theme #theme-toggle-btn,
+body.dark-theme #add-tab-btn,
+body.dark-theme .tab {
+    color: #aaa;
+}
+
+body.dark-theme .tab.active {
+    color: var(--text-color);
+}
+
+#add-tab-btn:hover,
+#theme-toggle-btn:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+}
+
+body.dark-theme #add-tab-btn:hover,
+body.dark-theme #theme-toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* App Body & Content */
+#app-body {
+    flex-grow: 1;
+    position: relative;
+    background-color: #fff;
+    overflow: hidden;
+}
+
+.tab-content {
+    display: none;
+    height: 100%;
+    width: 100%;
+    flex-direction: column;
+    position: relative;
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+.container {
+    display: flex;
+    flex-grow: 1;
+    height: 100%;
+    overflow: hidden;
+}
+
+.container.editor-hidden .editor {
+    display: none;
+}
+
+.container.editor-hidden .preview {
+    width: 100%;
+    padding-left: 20px;
+    /* Add some padding when full width */
+}
+
+/* Editor & Preview */
+.editor {
+    width: 50%;
+    height: 100%;
+    border: none;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 14px;
+    resize: none;
+    outline: none;
+    background-color: var(--editor-bg);
+    color: var(--text-color);
+    box-sizing: border-box;
+}
+
+.preview {
+    width: 50%;
+    height: 100%;
+    padding: 20px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background-color: var(--preview-bg);
+    color: var(--text-color);
+}
+
+body.dark-theme .markdown-body {
+    background-color: var(--preview-bg);
+    color: var(--text-color);
+}
+
+/* Ensure github-markdown-css respects dark theme somewhat if possible, 
+   but it forces lights usually. We might need to override some text colors 
+   if using the light version of github-css. 
+   Actually, github-markdown-dark.css exists, but we only imported general.
+   Let's force some overrides for dark theme on markdown body */
+body.dark-theme .markdown-body h1,
+body.dark-theme .markdown-body h2,
+body.dark-theme .markdown-body h3,
+body.dark-theme .markdown-body p,
+body.dark-theme .markdown-body li {
+    color: var(--text-color);
+}
+
+body.dark-theme .markdown-body a {
+    color: var(--accent-color);
+}
+
+/* Toggle Button */
+.toggle-editor-btn {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+}
+
+.toggle-editor-btn svg {
+    transition: transform 0.3s ease;
+}
+
+.toggle-editor-btn.closed svg {
+    transform: rotate(180deg);
+}
+
+.toggle-editor-btn:hover {
+    transform: scale(1.1);
+}
+
+/* Empty State */
+#empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+    background-color: #f9f9f9;
+    color: #666;
+    text-align: center;
+}
+
+#empty-state.hidden {
+    display: none;
+}
+
+.empty-content h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+#open-file-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 20px;
+}
+
+#open-file-btn:hover {
+    background-color: #0256b9;
+}
+
+.shortcut-hint {
+    font-size: 12px;
+    color: #999;
+}
+
+/* Copy Code Button */
+.code-block-wrapper {
+    position: relative;
+    margin-bottom: 16px;
+    background-color: var(--code-bg);
+    /* Dark background for code blocks */
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ddd;
+}
+
+/* Override highlight.js background if needed, or ensure pre has it */
+/* Override highlight.js background if needed, or ensure pre has it */
+.markdown-body pre {
+    background-color: var(--code-bg);
+    border-radius: 6px;
+    padding: 16px;
+    margin: 0;
+    overflow: auto;
+}
+
+.markdown-body code {
+    font-family: 'Fira Code', Consolas, Monaco, monospace;
+    font-size: 14px;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 6px;
+    border: 3px solid var(--scrollbar-bg);
+    /* Creates padding effect */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--scrollbar-bg);
+}
+
+/* Ensure Copy Button is visible on dark bg */
+.copy-code-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: var(--copy-btn-bg);
+    border: 1px solid var(--copy-btn-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s, background-color 0.2s;
+    color: var(--copy-btn-color);
+    z-index: 5;
+}
+
+.code-block-wrapper:hover .copy-code-btn {
+    opacity: 1;
+}
+
+.copy-code-btn:hover {
+    background-color: var(--copy-btn-hover-bg);
+}
+
+.copy-code-btn.copied {
+    background-color: #28a745;
+    color: #fff;
+    border-color: #28a745;
+}

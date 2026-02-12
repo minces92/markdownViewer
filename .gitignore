@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+build/
+.idea/
+.vscode/
+*.log
+.DS_Store
+thumbs.db
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+icon.png
+icon.ico

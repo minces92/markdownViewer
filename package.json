@@ -1,0 +1,47 @@
+{
+  "name": "markdown-viewer-lite",
+  "version": "1.0.0",
+  "description": "A lightweight Markdown viewer and editor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "markdown",
+    "viewer",
+    "editor",
+    "electron"
+  ],
+  "author": "Antigravity",
+  "license": "MIT",
+  "build": {
+    "appId": "com.antigravity.markdownviewer",
+    "productName": "Markdown Viewer Lite",
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "md",
+        "name": "Markdown File",
+        "description": "Markdown Document",
+        "role": "Editor"
+      }
+    ]
+  },
+  "devDependencies": {
+    "electron": "^29.1.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "github-markdown-css": "^5.5.1",
+    "highlight.js": "^11.11.1",
+    "marked": "^12.0.1"
+  }
+}

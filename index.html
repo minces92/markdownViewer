@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Viewer Lite</title>
+    <link rel="stylesheet" href="./node_modules/github-markdown-css/github-markdown.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" id="highlight-theme-link" href="highlight-light.css">
+</head>
+
+<body>
+    <div id="title-bar">
+        <div id="tab-bar"></div>
+        <button id="add-tab-btn" title="New Tab">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 16 16">
+                <path
+                    d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+            </svg>
+        </button>
+        <button id="theme-toggle-btn" title="Toggle Theme">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path
+                    d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z" />
+            </svg>
+        </button>
+    </div>
+
+    <div id="empty-state" class="hidden">
+        <div class="empty-content">
+            <h1>Markdown Viewer Lite</h1>
+            <p>Drag and drop a file here or</p>
+            <button id="open-file-btn">Open File</button>
+            <p class="shortcut-hint">Ctrl+O to Open • Ctrl+N to New Tab</p>
+        </div>
+    </div>
+
+    <div id="app-body">
+        <!-- Tab contents will be injected here -->
+    </div>
+
+    <template id="tab-content-template">
+        <div class="tab-content">
+            <button class="toggle-editor-btn" title="Toggle Editor">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                        d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM4.5 7.5a.5.5 0 0 0 0 1h5.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3a.5.5 0 0 0 0-.708l-3-3a.5.5 0 1 0-.708.708L10.293 7.5H4.5z" />
+                </svg>
+            </button>
+            <div class="container">
+                <textarea class="editor" placeholder="Type Markdown here..."></textarea>
+                <div class="preview markdown-body"></div>
+            </div>
+        </div>
+    </template>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
